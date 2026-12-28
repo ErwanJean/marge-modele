@@ -1,0 +1,9 @@
+dist/
+apercu/
+node_modules/
+donnees/
+package-lock.json
+src/moteur/logos.js
+discussion/
+public/
+*.md

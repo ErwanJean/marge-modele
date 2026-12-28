@@ -1,0 +1,312 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4D4152474500000000000064 /* Adresse.swift */ = {isa = PBXBuildFile; fileRef = 4D41524745000000000000C8 /* Adresse.swift */; };
+		4D4152474500000000000065 /* App.swift */ = {isa = PBXBuildFile; fileRef = 4D41524745000000000000C9 /* App.swift */; };
+		4D4152474500000000000066 /* Ecrans.swift */ = {isa = PBXBuildFile; fileRef = 4D41524745000000000000CA /* Ecrans.swift */; };
+		4D4152474500000000000067 /* Principal.swift */ = {isa = PBXBuildFile; fileRef = 4D41524745000000000000CB /* Principal.swift */; };
+		4D4152474500000000000068 /* Verrou.swift */ = {isa = PBXBuildFile; fileRef = 4D41524745000000000000CC /* Verrou.swift */; };
+		4D4152474500000000000069 /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = 4D41524745000000000000CD /* Assets.xcassets */; };
+		4D415247450000000000006E /* Parcours.swift */ = {isa = PBXBuildFile; fileRef = 4D41524745000000000000D2 /* Parcours.swift */; };
+		4D415247450000000000006F /* Adresse.swift */ = {isa = PBXBuildFile; fileRef = 4D41524745000000000000C8 /* Adresse.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4D4152474500000000000032 /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = 4D4152474500000000000001 /* Project object */; proxyType = 1; remoteGlobalIDString = 4D415247450000000000000A; remoteInfo = Marge; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		4D41524745000000000000C8 /* Adresse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Adresse.swift; sourceTree = "<group>"; };
+		4D41524745000000000000C9 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		4D41524745000000000000CA /* Ecrans.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ecrans.swift; sourceTree = "<group>"; };
+		4D41524745000000000000CB /* Principal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Principal.swift; sourceTree = "<group>"; };
+		4D41524745000000000000CC /* Verrou.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Verrou.swift; sourceTree = "<group>"; };
+		4D41524745000000000000CD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4D41524745000000000000D1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4D41524745000000000000D2 /* Parcours.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parcours.swift; sourceTree = "<group>"; };
+		4D41524745000000000000DC /* Marge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Marge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D41524745000000000000DD /* Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		4D4152474500000000000002 = {
+			isa = PBXGroup;
+			children = (
+				4D4152474500000000000003 /* App */,
+				4D4152474500000000000004 /* Tests */,
+				4D4152474500000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4D4152474500000000000003 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				4D41524745000000000000C8 /* Adresse.swift */,
+				4D41524745000000000000C9 /* App.swift */,
+				4D41524745000000000000CA /* Ecrans.swift */,
+				4D41524745000000000000CB /* Principal.swift */,
+				4D41524745000000000000CC /* Verrou.swift */,
+				4D41524745000000000000CD /* Assets.xcassets */,
+				4D41524745000000000000D1 /* Info.plist */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		4D4152474500000000000004 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				4D41524745000000000000D2 /* Parcours.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		4D4152474500000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4D41524745000000000000DC /* Marge.app */,
+				4D41524745000000000000DD /* Tests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4D415247450000000000000A /* Marge */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4D415247450000000000001E;
+			buildPhases = (
+				4D4152474500000000000014,
+				4D4152474500000000000015,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Marge;
+			productName = Marge;
+			productReference = 4D41524745000000000000DC /* Marge.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4D415247450000000000000B /* Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4D415247450000000000001F;
+			buildPhases = (
+				4D4152474500000000000016,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4D4152474500000000000033,
+			);
+			name = Tests;
+			productName = Tests;
+			productReference = 4D41524745000000000000DD /* Tests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4D4152474500000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				TargetAttributes = {
+					4D415247450000000000000B = {
+						TestTargetID = 4D415247450000000000000A;
+					};
+				};
+			};
+			buildConfigurationList = 4D4152474500000000000020;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				fr,
+				Base,
+			);
+			mainGroup = 4D4152474500000000000002;
+			productRefGroup = 4D4152474500000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4D415247450000000000000A /* Marge */,
+				4D415247450000000000000B /* Tests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin build phases */
+		4D4152474500000000000014 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D4152474500000000000064 /* Adresse.swift */,
+				4D4152474500000000000065 /* App.swift */,
+				4D4152474500000000000066 /* Ecrans.swift */,
+				4D4152474500000000000067 /* Principal.swift */,
+				4D4152474500000000000068 /* Verrou.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4D4152474500000000000015 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D4152474500000000000069 /* Assets.xcassets */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4D4152474500000000000016 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D415247450000000000006E /* Parcours.swift */,
+				4D415247450000000000006F /* Adresse.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End build phases */
+
+/* Begin PBXTargetDependency section */
+		4D4152474500000000000033 = {isa = PBXTargetDependency; target = 4D415247450000000000000A /* Marge */; targetProxy = 4D4152474500000000000032; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4D4152474500000000000028 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4D4152474500000000000029 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		4D415247450000000000002A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Marge;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = app.marge.iphone;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		4D415247450000000000002B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Marge;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = app.marge.iphone;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		4D415247450000000000002C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.marge.iphone.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = Marge;
+			};
+			name = Debug;
+		};
+		4D415247450000000000002D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.marge.iphone.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = Marge;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4D415247450000000000001E = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4D415247450000000000002A /* Debug */,
+				4D415247450000000000002B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4D415247450000000000001F = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4D415247450000000000002C /* Debug */,
+				4D415247450000000000002D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4D4152474500000000000020 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4D4152474500000000000028 /* Debug */,
+				4D4152474500000000000029 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4D4152474500000000000001 /* Project object */;
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Marge</title>
+    <link rel="stylesheet" href="ecran.css" />
+    <script type="module" src="ecran.js"></script>
+  </head>
+  <body>
+    <main>
+      <img src="icone.svg" alt="" width="64" height="64" />
+
+      <section id="attente" hidden>
+        <h1>Ouverture de Marge</h1>
+        <p id="ou"></p>
+        <span class="tourne" role="status" aria-label="En cours"></span>
+      </section>
+
+      <section id="panne" hidden>
+        <h1 id="panne-titre">Marge ne répond pas</h1>
+        <p id="panne-texte"></p>
+        <div class="actions">
+          <button type="button" class="plein" id="reessayer">Réessayer</button>
+          <button type="button" class="doux" id="autre">Changer d’adresse</button>
+        </div>
+      </section>
+
+      <section id="demande" hidden>
+        <h1>Ton adresse Marge</h1>
+        <p>C’est l’adresse que tu ouvres dans ton navigateur ou sur ton téléphone. L’app la retient.</p>
+        <form id="formulaire" novalidate>
+          <label for="adresse">Adresse</label>
+          <input
+            id="adresse"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="mon-adresse.netlify.app"
+            aria-describedby="erreur"
+          />
+          <p id="erreur" class="erreur" role="alert"></p>
+          <button type="submit" class="plein" id="ouvrir">Ouvrir Marge</button>
+          <button type="button" class="doux" id="annuler" hidden>Annuler</button>
+        </form>
+        <details>
+          <summary>Je n’ai pas encore d’adresse</summary>
+          <p>
+            Chaque personne a le sien, sur son propre compte : personne d’autre ne voit tes chiffres. La personne qui t’a donné
+            cette app peut t’aider à créer le tien. Tu auras alors une adresse à mettre ici.
+          </p>
+        </details>
+      </section>
+    </main>
+  </body>
+</html>

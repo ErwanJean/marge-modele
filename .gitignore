@@ -1,0 +1,18 @@
+# Installé ou fabriqué par les commandes npm
+node_modules/
+dist/
+apercu/
+.netlify/
+
+# Réglages propres à un ordinateur
+.claude/settings.local.json
+
+# Jamais dans le dépôt : données, clés et sauvegardes
+donnees/
+.env*
+*.pem
+palier-*.json
+marge-*.json
+secrets.json
+*.csv
+regard/

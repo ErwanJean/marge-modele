@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-adresse-connue"
+description = "Enables the adresse_connue command without any pre-configured scope."
+commands.allow = ["adresse_connue"]
+
+[[permission]]
+identifier = "deny-adresse-connue"
+description = "Denies the adresse_connue command without any pre-configured scope."
+commands.deny = ["adresse_connue"]

@@ -1,0 +1,92 @@
+name: App Windows
+on:
+  pull_request:
+    paths: ['bureau/**', 'tests/bureau.mjs', '.github/workflows/windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: false # une construction finie sert de réserve à la suivante
+jobs:
+  construire:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      # Même code de l'app : on reprend le programme déjà construit, et seul le parcours repasse.
+      - id: cles
+        shell: bash
+        run: |
+          echo "programme=programme-${{ hashFiles('bureau/Cargo.*', 'bureau/*.rs', 'bureau/*.json', 'bureau/*.nsh', 'bureau/src/**', 'bureau/ecran/**', 'bureau/capabilities/**', 'bureau/icons/**') }}" >> "$GITHUB_OUTPUT"
+          echo "dependances=windows-release-${{ hashFiles('bureau/Cargo.lock') }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      - id: programme
+        uses: actions/cache/restore@v4
+        with:
+          path: sortie
+          key: ${{ steps.cles.outputs.programme }}
+      - id: dependances
+        if: steps.programme.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            bureau/target
+          key: ${{ steps.cles.outputs.dependances }}
+      - name: Tests de l'app
+        if: steps.programme.outputs.cache-hit != 'true'
+        run: cargo test --release --locked
+        working-directory: bureau
+      - name: Programme et installateur
+        if: steps.programme.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          npm run bureau
+          mkdir -p sortie
+          cp bureau/target/release/palier.exe bureau/target/release/bundle/nsis/*.exe sortie/
+      - if: steps.programme.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: sortie
+          key: ${{ steps.cles.outputs.programme }}
+      - if: steps.programme.outputs.cache-hit != 'true' && steps.dependances.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            bureau/target
+          key: ${{ steps.cles.outputs.dependances }}
+
+      - run: npm install --no-save playwright-core@1
+      # Le test pilote la fenêtre par ce port. WebView2 ignore ici la variable d'environnement prévue pour ça,
+      # car GitHub lance tout en administrateur : on passe par la stratégie Windows, sur cette machine jetable.
+      - name: Ouvrir le port de test
+        run: |
+          $cle = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+          New-Item -Path $cle -Force | Out-Null
+          Set-ItemProperty -Path $cle -Name 'palier.exe' -Value '--remote-debugging-port=9223'
+      - name: Parcours dans la vraie fenêtre
+        run: node tests/bureau.mjs sortie/palier.exe
+        env:
+          VUES: vues
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vues
+          path: vues
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installateur
+          path: sortie/*-setup.exe
+          if-no-files-found: error
+          retention-days: 30

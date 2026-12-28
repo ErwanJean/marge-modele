@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "ecran",
+  "description": "L'écran « adresse de ton Palier », livré avec l'app. Aucune page distante n'a d'accès.",
+  "windows": ["principale"],
+  "permissions": ["allow-adresse-connue", "allow-ouvrir"]
+}

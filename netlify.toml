@@ -1,0 +1,52 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Un aperçu de demande de fusion lirait et modifierait les vraies données : seule la version en ligne est construite.
+# Pour Netlify, une commande « ignore » qui réussit annule la construction.
+[context.deploy-preview]
+  ignore = "exit 0"
+[context.branch-deploy]
+  ignore = "exit 0"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Un fichier d'une ancienne version n'existe plus : répondre 404, sinon la page d'accueil serait gardée un an à sa place.
+[[redirects]]
+  from = "/assets/*"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
+    X-Robots-Tag = "noindex, nofollow"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/logos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+# Demandé par le bouton « Deploy to Netlify ». On peut aussi laisser vide : le site fabrique ces valeurs à la première visite.
+[template.environment]
+  CLE_CHIFFREMENT = "32 octets en base64. Dans le doute, laisse vide : ton site te donnera la valeur."
+  CODE_INSTALLATION = "16 caractères au hasard. Dans le doute, laisse vide."

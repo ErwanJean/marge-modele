@@ -1,0 +1,68 @@
+name: App iPhone
+# Un Mac coûte dix fois un Linux : ce passage ne part que si l'app change.
+on:
+  pull_request:
+    paths: ['iphone/App/**', 'iphone/Tests/**', 'iphone/Marge.xcodeproj/**', 'tests/iphone.mjs', '.github/workflows/iphone.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: iphone-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  construire:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      # Sans signature : AltStore signe l'app avec le compte Apple de la personne, sur son PC. Aucun compte Apple ici.
+      - name: L'app pour iPhone
+        run: |
+          xcodebuild -version
+          xcodebuild build -quiet -project iphone/Marge.xcodeproj -scheme Marge -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath sortie CODE_SIGNING_ALLOWED=NO
+          mkdir -p Payload
+          cp -R sortie/Build/Products/Release-iphoneos/Marge.app Payload/
+          if strings Payload/Marge.app/Marge | grep -E 'MARGE_(SANS_VERROU|ABSENCE|DEPART)'; then
+            echo 'Un réglage de test est resté dans l’app'; exit 1
+          fi
+          zip -qry Marge.ipa Payload
+          ls -l Marge.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Marge-iPhone
+          path: Marge.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Un iPhone simulé
+        run: |
+          id=$(xcrun simctl list devices available -j | node -e '
+            const d = Object.entries(JSON.parse(require("fs").readFileSync(0)).devices)
+              .filter(([k]) => k.includes("iOS"))
+              .sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true }));
+            console.log(d.flatMap(([, x]) => x).filter((x) => /^iPhone \d+/.test(x.name)).at(-1).udid)')
+          xcrun simctl boot "$id"
+          xcrun simctl bootstatus "$id" -b | tail -1
+          echo "IPHONE=$id" >> "$GITHUB_ENV"
+      - name: Parcours dans le simulateur
+        run: |
+          node tests/iphone.mjs xcodebuild test -project iphone/Marge.xcodeproj -scheme Marge \
+            -destination "id=$IPHONE" -derivedDataPath sortie -resultBundlePath essai.xcresult \
+            -parallel-testing-enabled NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO
+      - name: Captures
+        if: always()
+        run: xcrun xcresulttool export attachments --path essai.xcresult --output-path vues || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vues
+          path: vues
+          retention-days: 7

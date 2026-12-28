@@ -1,0 +1,10 @@
+{
+  "name": "Palier", "short_name": "Palier", "description": "Mes comptes, mon budget, mes prévisions", "lang": "fr",
+  "id": "/", "start_url": "/", "scope": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icone-masque.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [{ "name": "Opérations", "url": "/#/operations" }, { "name": "Budget", "url": "/#/budget" }]
+}
